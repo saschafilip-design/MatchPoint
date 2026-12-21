@@ -28,6 +28,7 @@ th{font-size:.82rem;color:var(--mut);font-weight:600;text-transform:uppercase;pa
 td{padding:0.625rem 0.375rem;text-align:center;font-size:clamp(1.4rem,7vw,1.9rem);border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 td.n{text-align:left;font-weight:700;font-size:clamp(1.05rem,5.4vw,1.4rem);width:36%;overflow-wrap:break-word}
 td.pt{font-size:clamp(1.7rem,8.5vw,2.4rem);font-weight:800;color:var(--acc)}
+td.pt.w{font-size:clamp(.85rem,3.8vw,1.05rem);white-space:nowrap}
 .ball{display:inline-block;width:1.375rem;height:1.375rem;flex:none;vertical-align:middle}
 .ball.off{visibility:hidden}
 .info{text-align:center;color:var(--mut);font-size:1rem;margin:0.375rem 0 0;min-height:1.3em}
@@ -482,7 +483,7 @@ function render(){
   for(var i=0;i<2;i++){
     h+='<tr><td class="n" style="color:var(--p'+i+')"><div style="display:flex;align-items:center;gap:6px">'+ball(!(sv==i&&live))+'<span style="min-width:0;overflow-wrap:break-word;text-align:center">'+esc(S.names[i])+'</span></div></td>';
     S.sets.forEach(function(s){h+='<td>'+s[i]+(s[2]&&s[i]<s[1-i]?'<sup style="font-size:.6em;color:var(--mut)">'+s[2][i]+'</sup>':'')+'</td>'});
-    h+=(sp?'<td>'+S.games[i]+'</td>':'')+(pc?'<td class="pt" style="color:var(--p'+i+')">'+ptText(i)+'</td>':'')+'</tr>';
+    h+=(sp?'<td>'+S.games[i]+'</td>':'')+(pc?'<td class="pt'+(ptText(i).length>3?' w':'')+'" style="color:var(--p'+i+')">'+ptText(i)+'</td>':'')+'</tr>';
   }
   $('board').innerHTML=h;
   var inf='';
