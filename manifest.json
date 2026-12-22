@@ -1,9 +1,7 @@
 {
-  "id": "./index.html",
-  "name": "Tennis Live-Zähler",
+  "name": "Tennis Live-Zaehler",
   "short_name": "Tennis",
-  "description": "Tennis-Spielstand live eingeben mit 3D-Spielfeld",
-  "lang": "de",
+  "description": "Tennis Live-Zaehler mit 3D-Spielfeld",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -11,9 +9,17 @@
   "background_color": "#0b2d73",
   "theme_color": "#0b2d73",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
