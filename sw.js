@@ -1,8 +1,9 @@
-const CACHE_NAME = "tennis-app-v2";
+const CACHE_NAME = "matchpoint-v1";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./icon.svg",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -19,7 +20,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key.startsWith("matchpoint-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -38,7 +39,9 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+        caches.open(CACHE_NAME).then((cache) =>
+          cache.match(event.request).then((cached) => cached || cache.match("./index.html"))
+        )
       )
   );
 });
